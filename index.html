@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absen Digital - SMAN 1 DRAMAGA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tambahan Library untuk Grafik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* CSS Lengkap untuk Tampilan yang Menarik dan Kreatif */
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --success-color: #198754;
+            --info-color: #0dcaf0;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --bg-color: #f0f2f5;
+            --font-family: 'Poppins', sans-serif;
+            --border-radius: 0.5rem;
+            --box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--dark-color);
+            margin: 0;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- HALAMAN LOGIN --- */
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #74EBD5 0%, #9FACE6 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .login-box, .student-login-form {
+            background: white;
+            padding: 2.5rem 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .login-header .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+        }
+
+        .login-header h1, .student-login-form h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .login-header p {
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+        }
+
+        .login-body .login-btn, .student-login-form .login-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--secondary-color);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .login-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #guru-login-btn { background-color: var(--primary-color); color: white; }
+        #siswa-login-btn { background-color: var(--light-color); color: var(--dark-color); border: 1px solid #ccc; }
+        #student-login-submit-btn { background-color: var(--success-color); color: white; }
+
+        /* --- DASHBOARD SISWA --- */
+        #student-dashboard {
+            padding-top: 50px;
+            text-align: center;
+        }
+        .student-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+        .student-avatar {
+            font-size: 3rem;
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+        }
+        .student-card h2 { color: var(--primary-color); }
+        .attendance-status {
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .attendance-time-info {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .attendance-time-info div {
+            padding: 10px;
+            border-radius: var(--border-radius);
+            background-color: var(--light-color);
+            width: 45%;
+        }
+        .attendance-time-info .time { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
+        .attendance-time-info .label { font-size: 0.9rem; color: var(--secondary-color); }
+        .status-success { background-color: #d1e7dd; color: #0f5132; }
+        .status-warning { background-color: #fff3cd; color: #664d03; }
+        .status-pending { background-color: #e2e3e5; color: #41464b; }
+        .student-actions { display: flex; gap: 1rem; justify-content: center; }
+        .btn-attend {
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-grow: 1;
+        }
+        #check-in-btn { background: var(--success-color); }
+        #check-out-btn { background: var(--danger-color); }
+        .btn-attend:hover:not(:disabled) { transform: scale(1.05); }
+        .btn-attend:disabled { background-color: var(--secondary-color); cursor: not-allowed; opacity: 0.7; }
+
+        /* --- Fitur Baru: Pengumuman & Avatar --- */
+        .announcement-display {
+            background-color: #e7f3ff;
+            border-left: 5px solid var(--primary-color);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: var(--border-radius);
+        }
+        .announcement-display p { margin: 0; }
+        .avatar-picker { margin-top: 1rem; }
+        .avatar-picker button { font-size: 0.8rem; padding: 5px 10px; }
+        .avatar-modal { /* Styles for avatar modal */
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%;
+            overflow: auto; background-color: rgba(0,0,0,0.4); justify-content: center; align-items: center;
+        }
+        .avatar-modal-content {
+            background-color: #fefefe; margin: auto; padding: 20px; border: 1px solid #888;
+            width: 80%; max-width: 500px; border-radius: var(--border-radius); text-align: center;
+        }
+        .avatar-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1rem; }
+        .avatar-choice { font-size: 3rem; cursor: pointer; transition: transform 0.2s; }
+        .avatar-choice:hover { transform: scale(1.2); }
+
+
+        /* --- KONTEN UTAMA APLIKASI (GURU) --- */
+        .container { max-width: 1200px; margin: auto; background: #fff; padding: 2rem; border-radius: var(--border-radius); box-shadow: var(--box-shadow); }
+        .app-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid var(--primary-color); padding-bottom: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .school-info h1 { color: var(--primary-color); margin: 0; font-size: 2rem; font-weight: 700; }
+        .school-info h2 { margin: 0.25rem 0 0; font-weight: 500; color: var(--secondary-color); }
+        .teacher-info { text-align: right; font-size: 0.95rem; display: flex; flex-direction: column; align-items: flex-end; }
+        .teacher-info p { margin: 4px 0; }
+        .btn-logout { background-color: var(--danger-color); color: white; padding: 8px 15px; border: none; border-radius: var(--border-radius); cursor: pointer; font-weight: 600; margin-top: 10px; transition: all 0.2s ease; display: flex; align-items: center; gap: 8px; }
+        .btn-logout:hover { background-color: #a71d2a; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .tabs { display: flex; border-bottom: 1px solid #dee2e6; margin-bottom: 1.5rem; }
+        .tab-button { padding: 10px 20px; cursor: pointer; border: none; background-color: transparent; font-size: 1rem; font-weight: 600; color: var(--secondary-color); border-bottom: 3px solid transparent; transition: all 0.3s ease; }
+        .tab-button.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .controls { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; align-items: center; flex-wrap: wrap; background-color: var(--light-color); padding: 1rem; border-radius: var(--border-radius); }
+        .controls .control-group { display: flex; align-items: center; gap: 0.5rem; }
+        .controls label { font-weight: 600; }
+        .controls select, .controls input { padding: 8px 12px; border-radius: var(--border-radius); border: 1px solid #ccc; font-size: 0.9rem; font-family: var(--font-family); }
+        .action-buttons { display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .action-buttons button { padding: 10px 18px; border: none; border-radius: var(--border-radius); cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: all 0.2s ease; display: flex; align-items: center; gap: 8px; }
+        .btn-present { background-color: var(--success-color); color: white; }
+        .btn-add { background-color: var(--primary-color); color: white; }
+        .btn-save { background-color: var(--info-color); color: white; }
+        .btn-send { background-color: var(--warning-color); color: var(--dark-color); }
+        .btn-export { background: linear-gradient(45deg, #1D976C, #93F9B9); color: white; }
+        .btn-reset { background-color: var(--secondary-color); color: white; cursor: not-allowed; opacity: 0.7; }
+        .btn-print { background-color: #483D8B; color: white; }
+        .action-buttons button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { border: 1px solid #dee2e6; padding: 12px 15px; text-align: left; vertical-align: middle; }
+        th { background-color: var(--primary-color); color: white; text-align: center; font-weight: 600; }
+        tr:nth-child(even) { background-color: var(--light-color); }
+        .student-name-cell { display: flex; align-items: center; gap: 10px; }
+        .student-name-cell .avatar { font-size: 1.5rem; }
+        .status-options { text-align: center; }
+        .status-options input[type="radio"] { transform: scale(1.4); accent-color: var(--primary-color); cursor: pointer; }
+        .keterangan { width: 95%; padding: 8px; border: 1px solid #ccc; border-radius: var(--border-radius); font-family: var(--font-family); }
+        .keterangan:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.25); }
+        .delete-btn { background: none; border: none; cursor: pointer; font-size: 1.5rem; color: var(--danger-color); transition: transform 0.2s; }
+        .delete-btn:hover { color: #a71d2a; transform: scale(1.2); }
+        .saved-indicator { padding: 10px 15px; background-color: #d1e7dd; color: #0f5132; border: 1px solid #badbcc; border-radius: var(--border-radius); margin-left: auto; font-weight: 600; opacity: 0; transition: opacity 0.5s ease; }
+        .saved-indicator.show { opacity: 1; }
+        #rekap-table th, #rekap-table td { text-align: center; }
+
+        /* --- Fitur Baru: Dashboard Statistik Guru --- */
+        .teacher-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+        .chart-container {
+            width: 100%;
+            max-width: 300px;
+            margin: auto;
+        }
+        .stats-cards {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            flex-grow: 1;
+            border-left: 5px solid;
+        }
+        .stat-card.total { border-color: var(--primary-color); }
+        .stat-card.present { border-color: var(--success-color); }
+        .stat-card.absent { border-color: var(--danger-color); }
+        .stat-card .value { font-size: 2.5rem; font-weight: 700; }
+        .stat-card .label { font-size: 1rem; color: var(--secondary-color); }
+
+        /* --- Fitur Baru: Pengumuman Guru --- */
+        .announcement-form {
+            background-color: var(--light-color);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+        .announcement-form h3 { margin-top: 0; }
+        .announcement-form textarea { width: 100%; box-sizing: border-box; padding: 10px; border-radius: var(--border-radius); border: 1px solid #ccc; margin-bottom: 10px; }
+        .announcement-form button { background-color: var(--primary-color); color: white; }
+        
+        @media (max-width: 768px) {
+            .teacher-dashboard { grid-template-columns: 1fr; }
+            .app-header { flex-direction: column; align-items: flex-start; }
+            .teacher-info { text-align: left; align-items: flex-start; margin-top: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="login-page" class="login-page">
+    <div id="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-square"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                <h1>Selamat Datang</h1>
+                <p>Sistem Absensi Digital SMAN 1 DRAMAGA</p>
+            </div>
+            <div class="login-body">
+                <button class="login-btn" id="guru-login-btn">Masuk sebagai Guru</button>
+                <button class="login-btn" id="siswa-login-btn">Masuk sebagai Siswa</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="student-login-form-container" style="display: none;">
+        <form class="student-login-form" onsubmit="handleStudentLogin(event)">
+             <h2>Login Siswa</h2>
+             <div id="login-error" style="color:red; margin-bottom:1rem; display:none;">Username atau password salah!</div>
+             <div class="form-group">
+                 <label for="username">Username</label>
+                 <input type="text" id="username" required>
+             </div>
+             <div class="form-group">
+                 <label for="password">Password</label>
+                 <input type="password" id="password" required>
+             </div>
+             <button type="submit" class="login-btn" id="student-login-submit-btn">Login</button>
+             <button type="button" class="btn-back" id="back-to-main-login">‹ Kembali</button>
+        </form>
+    </div>
+</div>
+
+<div id="app-container" style="display: none;">
+    <div class="container">
+        <header class="app-header">
+            <div class="school-info">
+                <h1>SMAN 1 DRAMAGA</h1>
+                <h2>Sistem Absensi Digital Interaktif</h2>
+            </div>
+            <div class="teacher-info">
+                <p><strong>Guru:</strong> Dodi Darmanto</p>
+                <p><strong>Mata Pelajaran:</strong> Informatika</p>
+                <button id="logout-btn" class="btn-logout">Logout 🚪</button>
+            </div>
+        </header>
+        <!-- Konten Guru (Absensi & Rekap) -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab(event, 'absensi')">📝 Absensi Harian</button>
+            <button class="tab-button" onclick="switchTab(event, 'rekap')">📊 Rekapitulasi Kehadiran</button>
+        </div>
+        <div id="absensi" class="tab-content active">
+            <!-- Isi Absensi Guru -->
+        </div>
+        <div id="rekap" class="tab-content">
+            <!-- Isi Rekap Guru -->
+        </div>
+    </div>
+</div>
+
+<div id="student-dashboard" style="display: none;">
+    <div class="container">
+        <header class="app-header">
+            <div class="school-info"><h1>Dashboard Siswa</h1></div>
+            <div class="teacher-info"><button id="student-logout-btn" class="btn-logout">Logout 🚪</button></div>
+        </header>
+        <div id="student-announcement-display" style="display: none;"></div>
+        <div class="student-card">
+            <div id="student-avatar" class="student-avatar"></div>
+            <h2 id="student-name-display"></h2>
+            <p id="student-class-display"></p>
+            <p><strong>Tanggal:</strong> <span id="current-date-display"></span></p>
+            <div id="student-attendance-status" class="attendance-status"></div>
+            <div class="attendance-time-info">
+                <div>
+                    <div class="label">Jam Masuk</div>
+                    <div class="time" id="check-in-time-display">--:--</div>
+                </div>
+                <div>
+                    <div class="label">Jam Pulang</div>
+                    <div class="time" id="check-out-time-display">--:--</div>
+                </div>
+            </div>
+            <div class="student-actions">
+                <button id="check-in-btn" class="btn-attend">Absen Masuk</button>
+                <button id="check-out-btn" class="btn-attend">Absen Pulang</button>
+            </div>
+            <div class="avatar-picker">
+                <button onclick="openAvatarModal()">🎨 Ganti Avatar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal untuk Avatar -->
+<div id="avatarModal" class="avatar-modal">
+  <div class="avatar-modal-content">
+    <h3>Pilih Avatar Anda</h3>
+    <div class="avatar-choices">
+      <span class="avatar-choice" onclick="selectAvatar('👨‍🎓')">👨‍🎓</span>
+      <span class="avatar-choice" onclick="selectAvatar('👩‍🎓')">👩‍🎓</span>
+      <span class="avatar-choice" onclick="selectAvatar('👨‍💻')">👨‍💻</span>
+      <span class="avatar-choice" onclick="selectAvatar('👩‍💻')">👩‍💻</span>
+      <span class="avatar-choice" onclick="selectAvatar('🚀')">🚀</span>
+      <span class="avatar-choice" onclick="selectAvatar('🎨')">🎨</span>
+      <span class="avatar-choice" onclick="selectAvatar('🔬')">🔬</span>
+      <span class="avatar-choice" onclick="selectAvatar('💡')">💡</span>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// --- KONFIGURASI APLIKASI ---
+const LATE_HOUR = 7; // Batas jam keterlambatan (07:00)
+const LATE_MINUTE = 30; // Batas menit keterlambatan (07:30)
+
+// --- DATABASE SISWA ---
+let studentData = {
+    'XII-E': [
+        { id: 1, name: 'Kaeyla Bintang Kirana Putri', username: 'kaeylabintangkinaraputri', password: '12345', avatar: '👩‍🎓' },
+        { id: 2, name: 'Kayko Sake', username: 'kaykosake', password: '12345', avatar: '👨‍🎓' },
+        { id: 3, name: 'Cindy Rahma Fariska', username: 'cindyrahmafariska', password: '12345', avatar: '👩‍🎓' },
+        { id: 4, name: 'Lovina Endah Sari Prihasti', username: 'lovinaendahsariprihasti', password: '12345', avatar: '👩‍🎓' },
+        { id: 5, name: 'Zihan Ramzani', username: 'zihanramzani', password: '12345', avatar: '👨‍🎓' }
+    ],
+    'X-A': [
+        { id: 101, name: 'Ahmad Budi Santoso', username: 'ahmadbudisantoso', password: '12345', avatar: '👨‍🎓' },
+        { id: 102, name: 'Citra Dewi Lestari', username: 'citradewilestari', password: '12345', avatar: '👩‍🎓' },
+        { id: 103, name: 'Bambang Pamungkas', username: 'bambangpamungkas', password: '12345', avatar: '👨‍🎓' },
+    ],
+    'XI-B': [
+        { id: 201, name: 'Eka Kurniawan', username: 'ekakurniawan', password: '12345', avatar: '👨‍🎓' },
+        { id: 202, name: 'Fitriani Anjani', username: 'fitrianianjani', password: '12345', avatar: '👩‍🎓' },
+        { id: 203, name: 'Gita Savitri', username: 'gitasavitri', password: '12345', avatar: '👩‍🎓' },
+        { id: 204, name: 'Hendra Gunawan', username: 'hendragunawan', password: '12345', avatar: '👨‍🎓' },
+    ]
+};
+let currentStudent = null;
+let attendanceChart = null; // Variabel untuk menyimpan instance chart
+
+// --- FUNGSI LOGIN & AUTENTIKASI ---
+function handleStudentLogin(event) {
+    event.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const loginError = document.getElementById('login-error');
+    
+    let loggedIn = false;
+    for (const className in studentData) {
+        const student = studentData[className].find(s => s.username === username && s.password === password);
+        if (student) {
+            currentStudent = { ...student, className };
+            loggedIn = true;
+            break;
+        }
+    }
+
+    if (loggedIn) {
+        document.getElementById('login-page').style.display = 'none';
+        document.getElementById('student-dashboard').style.display = 'block';
+        document.body.style.padding = '20px';
+        renderStudentDashboard();
+    } else {
+        loginError.style.display = 'block';
+    }
+}
+
+function renderStudentDashboard() {
+    if (!currentStudent) return;
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('student-name-display').innerText = `Selamat Datang, ${currentStudent.name}`;
+    document.getElementById('student-class-display').innerText = `Kelas: ${currentStudent.className}`;
+    document.getElementById('current-date-display').innerText = new Date(today).toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('student-avatar').innerText = currentStudent.avatar || '🧑‍🎓';
+
+    // Cek dan tampilkan pengumuman
+    const announcementKey = `announcement-${currentStudent.className}-${today}`;
+    const announcement = localStorage.getItem(announcementKey);
+    const announcementDiv = document.getElementById('student-announcement-display');
+    if (announcement) {
+        announcementDiv.innerHTML = `<div class="announcement-display"><p><strong>Pengumuman Hari Ini:</strong> ${announcement}</p></div>`;
+        announcementDiv.style.display = 'block';
+    } else {
+        announcementDiv.style.display = 'none';
+    }
+
+    const storageKey = `absensi-${currentStudent.className}-${today}`;
+    const attendanceData = JSON.parse(localStorage.getItem(storageKey)) || [];
+    const myAttendance = attendanceData.find(a => a.id === currentStudent.id);
+
+    const statusDiv = document.getElementById('student-attendance-status');
+    const checkInBtn = document.getElementById('check-in-btn');
+    const checkOutBtn = document.getElementById('check-out-btn');
+    const checkInTimeDisplay = document.getElementById('check-in-time-display');
+    const checkOutTimeDisplay = document.getElementById('check-out-time-display');
+
+    if (myAttendance) {
+        checkInTimeDisplay.innerText = myAttendance.checkInTime || '--:--';
+        checkOutTimeDisplay.innerText = myAttendance.checkOutTime || '--:--';
+        
+        checkInBtn.disabled = true;
+
+        if (myAttendance.checkOutTime) { // Sudah absen pulang
+            statusDiv.innerHTML = 'Anda sudah menyelesaikan absensi hari ini. Sampai jumpa besok!';
+            statusDiv.className = 'attendance-status status-success';
+            checkOutBtn.disabled = true;
+        } else { // Sudah absen masuk, belum pulang
+            let statusMessage = `Anda sudah absen masuk. Jangan lupa absen pulang nanti.`;
+            let statusClass = 'attendance-status status-success';
+             if (myAttendance.keterangan.includes('Terlambat')) {
+                statusMessage = `Anda tercatat terlambat hari ini. Jangan lupa absen pulang nanti.`;
+                statusClass = 'attendance-status status-warning';
+            }
+            statusDiv.innerHTML = statusMessage;
+            statusDiv.className = statusClass;
+            checkOutBtn.disabled = false;
+        }
+    } else { // Belum absen sama sekali
+        statusDiv.innerHTML = 'Anda belum melakukan absensi hari ini.';
+        statusDiv.className = 'attendance-status status-pending';
+        checkInBtn.disabled = false;
+        checkOutBtn.disabled = true;
+        checkInTimeDisplay.innerText = '--:--';
+        checkOutTimeDisplay.innerText = '--:--';
+    }
+}
+
+
+function studentCheckIn() {
+    if (!currentStudent) return;
+    const now = new Date();
+    const checkInTime = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    const isLate = now.getHours() > LATE_HOUR || (now.getHours() === LATE_HOUR && now.getMinutes() > LATE_MINUTE);
+    const timeStatus = isLate ? 'Terlambat' : 'Tepat Waktu';
+    const note = `Masuk: ${checkInTime} (${timeStatus})`;
+
+    updateAttendanceData({
+        status: 'Hadir',
+        keterangan: note,
+        checkInTime: checkInTime,
+    });
+}
+
+function studentCheckOut() {
+    if (!currentStudent) return;
+    const now = new Date();
+    const checkOutTime = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    
+    // Ambil data yang sudah ada untuk ditambahkan jam pulang
+    const today = new Date().toISOString().split('T')[0];
+    const storageKey = `absensi-${currentStudent.className}-${today}`;
+    const attendanceData = JSON.parse(localStorage.getItem(storageKey)) || [];
+    const myAttendance = attendanceData.find(a => a.id === currentStudent.id);
+    
+    if (myAttendance) {
+        const newNote = `${myAttendance.keterangan.split('|')[0].trim()} | Pulang: ${checkOutTime}`;
+        updateAttendanceData({
+            keterangan: newNote,
+            checkOutTime: checkOutTime,
+        });
+    }
+}
+
+function updateAttendanceData(update) {
+    const today = new Date().toISOString().split('T')[0];
+    const storageKey = `absensi-${currentStudent.className}-${today}`;
+    let attendanceData = JSON.parse(localStorage.getItem(storageKey)) || [];
+    let myAttendance = attendanceData.find(a => a.id === currentStudent.id);
+
+    if (myAttendance) {
+        // Update data yang ada
+        Object.assign(myAttendance, update);
+    } else {
+        // Buat data baru
+        attendanceData.push({
+            id: currentStudent.id,
+            name: currentStudent.name,
+            ...update,
+        });
+    }
+    
+    localStorage.setItem(storageKey, JSON.stringify(attendanceData));
+    renderStudentDashboard();
+}
+
+// --- Fitur Baru: AVATAR ---
+function openAvatarModal() { document.getElementById('avatarModal').style.display = 'flex'; }
+function closeAvatarModal() { document.getElementById('avatarModal').style.display = 'none'; }
+function selectAvatar(avatar) {
+    if (!currentStudent) return;
+    currentStudent.avatar = avatar; // Update di state
+    document.getElementById('student-avatar').innerText = avatar; // Update di UI
+    // Update di database utama
+    studentData[currentStudent.className].find(s => s.id === currentStudent.id).avatar = avatar;
+    localStorage.setItem('studentMasterData', JSON.stringify(studentData)); // Simpan perubahan
+    closeAvatarModal();
+}
+window.onclick = function(event) { if (event.target == document.getElementById('avatarModal')) { closeAvatarModal(); } }
+
+
+// --- KONTEN & FUNGSI GURU ---
+document.getElementById('absensi').innerHTML = `
+    <div class="teacher-dashboard">
+        <div class="chart-container">
+            <canvas id="attendanceChart"></canvas>
+        </div>
+        <div class="stats-cards">
+            <div class="stat-card total">
+                <div class="value" id="total-students">0</div>
+                <div class="label">Total Siswa</div>
+            </div>
+            <div class="stat-card present">
+                <div class="value" id="present-students">0</div>
+                <div class="label">Sudah Absen</div>
+            </div>
+            <div class="stat-card absent">
+                <div class="value" id="absent-students">0</div>
+                <div class="label">Belum Absen</div>
+            </div>
+        </div>
+    </div>
+    <div class="announcement-form">
+        <h3>Buat Pengumuman untuk Kelas Ini</h3>
+        <textarea id="announcement-text" rows="2" placeholder="Tulis pengumuman singkat di sini..."></textarea>
+        <button onclick="saveAnnouncement()">Simpan Pengumuman</button>
+    </div>
+    <div class="controls">
+        <div class="control-group">
+            <label for="kelas-select">Pilih Kelas:</label>
+            <select id="kelas-select">
+                <option value="X-A">Kelas X-A</option>
+                <option value="XI-B">Kelas XI-B</option>
+                <option value="XII-E">Kelas XII-E</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="tanggal">Tanggal:</label>
+            <input type="date" id="tanggal">
+        </div>
+        <div id="saved-indicator" class="saved-indicator">Tersimpan! ✅</div>
+    </div>
+    <div class="action-buttons">
+        <button class="btn-present" onclick="markAllPresent()">✔️ Hadir Semua</button>
+        <button class="btn-add" onclick="showAddStudentForm()">➕ Tambah Siswa</button>
+        <button class="btn-save" onclick="saveAttendance()">💾 Simpan Absen</button>
+        <button class="btn-send" onclick="saveAttendance()">📤 Kirim</button>
+        <button class="btn-export" onclick="exportToExcel()">📄 Ekspor ke Excel</button>
+        <button class="btn-reset" disabled title="Tombol ini dinonaktifkan">🔄 Reset</button>
+    </div>
+    <table id="attendance-table">
+        <thead>
+            <tr>
+                <th style="width: 5%;">No</th>
+                <th>Nama Peserta Didik</th>
+                <th style="width: 7%;">Hadir</th>
+                <th style="width: 7%;">Izin</th>
+                <th style="width: 7%;">Sakit</th>
+                <th style="width: 7%;">Absen</th>
+                <th style="width: 20%;">Keterangan</th>
+                <th style="width: 7%;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>`;
+
+document.getElementById('rekap').innerHTML = `
+    <h2>Rekapitulasi Kehadiran Siswa</h2>
+    <div class="controls">
+        <div class="control-group">
+            <label for="rekap-kelas-select">Kelas:</label>
+            <select id="rekap-kelas-select">
+                <option value="X-A">Kelas X-A</option>
+                <option value="XI-B">Kelas XI-B</option>
+                <option value="XII-E">Kelas XII-E</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="rekap-type">Tipe Rekap:</label>
+            <select id="rekap-type">
+                <option value="harian">Harian</option>
+                <option value="bulanan">Bulanan</option>
+            </select>
+        </div>
+        <div class="control-group" id="rekap-date-picker">
+            <label for="rekap-tanggal">Tanggal:</label>
+            <input type="date" id="rekap-tanggal">
+        </div>
+         <div class="control-group" id="rekap-month-picker" style="display:none;">
+            <label for="rekap-bulan">Bulan:</label>
+            <input type="month" id="rekap-bulan">
+        </div>
+    </div>
+     <div class="action-buttons">
+         <button class="btn-primary" onclick="generateReport()">Tampilkan Rekap</button>
+         <button class="btn-print" onclick="printReport()">🖨️ Cetak Laporan</button>
+     </div>
+     <div id="rekap-container"><p>Silakan pilih kelas dan tipe rekap untuk melihat laporan.</p></div>`;
+
+
+// --- ELEMEN DOM BARU dan FUNGSI GURU---
+const kelasSelect = document.getElementById('kelas-select');
+const tanggalInput = document.getElementById('tanggal');
+const tableBody = document.querySelector('#attendance-table tbody');
+const savedIndicator = document.getElementById('saved-indicator');
+
+function renderStudents() {
+    const selectedClass = kelasSelect.value;
+    const students = studentData[selectedClass] || [];
+    tableBody.innerHTML = ''; 
+    students.forEach((student, index) => {
+        const row = document.createElement('tr');
+        row.setAttribute('data-student-id', student.id);
+        row.innerHTML = `
+            <td style="text-align: center;">${index + 1}</td>
+            <td class="student-name-cell"><span class="avatar">${student.avatar || '🧑‍🎓'}</span> ${student.name}</td>
+            <td class="status-options"><input type="radio" name="status-${student.id}" value="Hadir" checked></td>
+            <td class="status-options"><input type="radio" name="status-${student.id}" value="Izin"></td>
+            <td class="status-options"><input type="radio" name="status-${student.id}" value="Sakit"></td>
+            <td class="status-options"><input type="radio" name="status-${student.id}" value="Absen"></td>
+            <td><input type="text" class="keterangan" placeholder="Isi keterangan..."></td>
+            <td style="text-align: center;"><button class="delete-btn" onclick="deleteStudent(${student.id}, '${selectedClass}')">🗑️</button></td>`;
+        tableBody.appendChild(row);
+    });
+    loadAttendance(); 
+    loadAnnouncement();
+}
+
+function updateDailyStats() {
+    const counts = { Hadir: 0, Izin: 0, Sakit: 0, Absen: 0 };
+    let totalStudents = tableBody.rows.length;
+    let presentStudents = 0;
+
+    const selectedClass = kelasSelect.value;
+    const date = tanggalInput.value;
+    const storageKey = `absensi-${selectedClass}-${date}`;
+    const savedData = JSON.parse(localStorage.getItem(storageKey));
+
+    if (savedData) {
+        presentStudents = savedData.length;
+        savedData.forEach(data => {
+            if(counts[data.status] !== undefined) {
+                counts[data.status]++;
+            }
+        });
+    }
+    
+    document.getElementById('total-students').innerText = totalStudents;
+    document.getElementById('present-students').innerText = presentStudents;
+    document.getElementById('absent-students').innerText = totalStudents - presentStudents;
+
+    const ctx = document.getElementById('attendanceChart').getContext('2d');
+    if (attendanceChart) {
+        attendanceChart.destroy();
+    }
+    attendanceChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Hadir', 'Izin', 'Sakit', 'Absen', 'Belum Absen'],
+            datasets: [{
+                label: 'Status Kehadiran',
+                data: [counts.Hadir, counts.Izin, counts.Sakit, counts.Absen, totalStudents - presentStudents],
+                backgroundColor: ['#198754', '#0dcaf0', '#ffc107', '#dc3545', '#6c757d'],
+                borderColor: '#fff',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' },
+                title: { display: true, text: 'Ringkasan Kehadiran Hari Ini' }
+            }
+        }
+    });
+}
+
+function saveAnnouncement() {
+    const text = document.getElementById('announcement-text').value;
+    const selectedClass = kelasSelect.value;
+    const date = tanggalInput.value;
+    if (!date) { alert("Pilih tanggal terlebih dahulu!"); return; }
+    const key = `announcement-${selectedClass}-${date}`;
+    localStorage.setItem(key, text);
+    alert("Pengumuman berhasil disimpan!");
+}
+
+function loadAnnouncement() {
+    const selectedClass = kelasSelect.value;
+    const date = tanggalInput.value;
+    const key = `announcement-${selectedClass}-${date}`;
+    const announcement = localStorage.getItem(key);
+    document.getElementById('announcement-text').value = announcement || '';
+}
+
+function markAllPresent() { 
+    const now = new Date();
+    const checkInTime = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    const note = `Hadir (oleh guru @${checkInTime})`;
+
+    tableBody.querySelectorAll('tr').forEach(row => {
+        row.querySelector('input[type="radio"][value="Hadir"]').checked = true;
+        const keteranganInput = row.querySelector('.keterangan');
+        if (!keteranganInput.value.includes('Masuk:')) {
+            keteranganInput.value = note;
+        }
+    });
+    saveAttendance();
+}
+
+function showAddStudentForm() {
+    const name = prompt("Masukkan nama siswa baru:");
+    if (name && name.trim() !== "") {
+        const selectedClass = kelasSelect.value;
+        const newId = Date.now();
+        if (!studentData[selectedClass]) studentData[selectedClass] = [];
+        const newUsername = name.trim().replace(/\s+/g, '').toLowerCase();
+        studentData[selectedClass].push({ id: newId, name: name.trim(), username: newUsername, password: '12345', avatar: '🧑‍🎓' });
+        localStorage.setItem('studentMasterData', JSON.stringify(studentData));
+        alert(`Siswa baru ditambahkan!\nUsername: ${newUsername}\nPassword: 12345`);
+        renderStudents();
+    }
+}
+function deleteStudent(studentId, className) {
+    if (confirm("Apakah Anda yakin ingin menghapus siswa ini secara permanen?")) {
+        studentData[className] = studentData[className].filter(s => s.id !== studentId);
+        localStorage.setItem('studentMasterData', JSON.stringify(studentData));
+        renderStudents();
+    }
+}
+function saveAttendance() {
+    const selectedClass = kelasSelect.value;
+    const date = tanggalInput.value;
+    if (!date) { alert("Silakan pilih tanggal terlebih dahulu!"); return; }
+    const attendanceData = [];
+    tableBody.querySelectorAll('tr').forEach(row => {
+        const studentId = parseInt(row.getAttribute('data-student-id'));
+        // Cek apakah siswa ini punya data absen mandiri, jika tidak baru ambil dari guru
+        const storageKey = `absensi-${selectedClass}-${date}`;
+        let savedData = JSON.parse(localStorage.getItem(storageKey)) || [];
+        let studentSelfAttendance = savedData.find(s => s.id === studentId);
+
+        if (studentSelfAttendance) {
+             // Jika status dari guru berbeda (misal diubah jadi Izin/Sakit), update
+             const guruStatus = row.querySelector('input[type="radio"]:checked').value;
+             if (guruStatus !== studentSelfAttendance.status) {
+                 studentSelfAttendance.status = guruStatus;
+                 studentSelfAttendance.keterangan = row.querySelector('.keterangan').value || `Status diubah oleh guru`;
+             }
+             attendanceData.push(studentSelfAttendance);
+        } else {
+             const studentName = row.querySelector('.student-name-cell').innerText.trim().substring(2);
+             const status = row.querySelector('input[type="radio"]:checked').value;
+             const keterangan = row.querySelector('.keterangan').value;
+             // Hanya simpan jika ada keterangan atau statusnya bukan Hadir (default)
+             if (keterangan || status !== 'Hadir') {
+                 attendanceData.push({ id: studentId, name: studentName, status, keterangan });
+             }
+        }
+    });
+    const finalStorageKey = `absensi-${selectedClass}-${date}`;
+    localStorage.setItem(finalStorageKey, JSON.stringify(attendanceData));
+
+    savedIndicator.classList.add('show');
+    setTimeout(() => { savedIndicator.classList.remove('show'); }, 2500);
+    updateDailyStats();
+}
+function loadAttendance() {
+    const selectedClass = kelasSelect.value;
+    const date = tanggalInput.value;
+    if(!date) {
+        updateDailyStats();
+        return;
+    }
+    const storageKey = `absensi-${selectedClass}-${date}`;
+    const savedData = JSON.parse(localStorage.getItem(storageKey));
+    if (savedData) {
+        savedData.forEach(data => {
+            const row = tableBody.querySelector(`tr[data-student-id='${data.id}']`);
+            if (row) {
+                const radio = row.querySelector(`input[value='${data.status}']`);
+                if(radio) radio.checked = true;
+                row.querySelector('.keterangan').value = data.keterangan;
+            }
+        });
+    }
+    updateDailyStats();
+}
+function exportToExcel() {
+    const selectedClass = kelasSelect.value;
+    const date = tanggalInput.value;
+    if (!date) { alert("Silakan pilih tanggal untuk diekspor!"); return; }
+    let tableHTML = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset='utf-8'><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Absensi</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><h3>Absensi Kelas ${selectedClass} - Tanggal ${date}</h3><table border="1"><thead><tr><th>No</th><th>Nama Siswa</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>`;
+    
+    const storageKey = `absensi-${selectedClass}-${date}`;
+    const savedData = JSON.parse(localStorage.getItem(storageKey)) || [];
+    const allStudents = studentData[selectedClass] || [];
+
+    allStudents.forEach((student, index) => {
+        const attendance = savedData.find(s => s.id === student.id);
+        const status = attendance ? attendance.status : 'Belum Absen';
+        const keterangan = attendance ? attendance.keterangan : '';
+        tableHTML += `<tr><td>${index + 1}</td><td>${student.name}</td><td>${status}</td><td>${keterangan}</td></tr>`;
+    });
+
+    tableHTML += '</tbody></table></body></html>';
+    const blob = new Blob([tableHTML], { type: 'application/vnd.ms-excel' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = `Absensi-${selectedClass}-${date}.xls`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+function switchTab(event, tabName) {
+    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+    document.querySelectorAll('.tab-button').forEach(tb => tb.classList.remove('active'));
+    document.getElementById(tabName).classList.add('active');
+    event.currentTarget.classList.add('active');
+}
+const rekapTypeSelect = document.getElementById('rekap-type');
+const rekapDatePicker = document.getElementById('rekap-date-picker');
+const rekapMonthPicker = document.getElementById('rekap-month-picker');
+rekapTypeSelect.addEventListener('change', () => { if(rekapTypeSelect.value === 'harian') { rekapDatePicker.style.display = 'flex'; rekapMonthPicker.style.display = 'none'; } else { rekapDatePicker.style.display = 'none'; rekapMonthPicker.style.display = 'flex'; } });
+function generateReport() { const type = rekapTypeSelect.value; if (type === 'harian') { generateDailyReport(); } else { generateMonthlyReport(); } }
+function generateDailyReport() {
+    const kelas = document.getElementById('rekap-kelas-select').value;
+    const tanggal = document.getElementById('rekap-tanggal').value;
+    const rekapContainer = document.getElementById('rekap-container');
+    if (!tanggal) { rekapContainer.innerHTML = '<p style="color:red;">Silakan pilih tanggal untuk rekap harian.</p>'; return; }
+    const storageKey = `absensi-${kelas}-${tanggal}`;
+    const data = JSON.parse(localStorage.getItem(storageKey));
+    if (!data || data.length === 0) { rekapContainer.innerHTML = `<p>Tidak ada data absensi untuk kelas ${kelas} pada tanggal ${tanggal}.</p>`; return; }
+    let tableHTML = `<h4>Laporan Harian Kelas ${kelas} - ${tanggal}</h4><table id="rekap-table" border="1"><thead><tr><th>No</th><th>Nama Siswa</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>`;
+    data.forEach((item, index) => { tableHTML += `<tr><td>${index + 1}</td><td style="text-align:left;">${item.name}</td><td>${item.status}</td><td style="text-align:left;">${item.keterangan}</td></tr>`; });
+    tableHTML += '</tbody></table>';
+    rekapContainer.innerHTML = tableHTML;
+}
+function generateMonthlyReport() {
+    const kelas = document.getElementById('rekap-kelas-select').value;
+    const bulan = document.getElementById('rekap-bulan').value;
+    const rekapContainer = document.getElementById('rekap-container');
+    if (!bulan) { rekapContainer.innerHTML = '<p style="color:red;">Silakan pilih bulan untuk rekap bulanan.</p>'; return; }
+    const students = studentData[kelas] || [];
+    const summary = {};
+    students.forEach(s => { summary[s.id] = { name: s.name, Hadir: 0, Izin: 0, Sakit: 0, Absen: 0 }; });
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key.startsWith(`absensi-${kelas}-${bulan}`)) {
+            const data = JSON.parse(localStorage.getItem(key));
+            data.forEach(item => { if (summary[item.id] && summary[item.id][item.status] !== undefined) { summary[item.id][item.status]++; } });
+        }
+    }
+    let tableHTML = `<h4>Laporan Bulanan Kelas ${kelas} - Bulan ${bulan}</h4><table id="rekap-table" border="1"><thead><tr><th>No</th><th>Nama Siswa</th><th>Hadir</th><th>Izin</th><th>Sakit</th><th>Absen</th></tr></thead><tbody>`;
+    Object.values(summary).forEach((item, index) => { tableHTML += `<tr><td>${index + 1}</td><td style="text-align:left;">${item.name}</td><td>${item.Hadir}</td><td>${item.Izin}</td><td>${item.Sakit}</td><td>${item.Absen}</td></tr>`; });
+    tableHTML += '</tbody></table>';
+    rekapContainer.innerHTML = tableHTML;
+}
+function printReport() {
+    const rekapContainer = document.getElementById('rekap-container').innerHTML;
+    const printWindow = window.open('', '', 'height=600,width=800');
+    printWindow.document.write('<html><head><title>Cetak Laporan Absensi</title><style>body{font-family:sans-serif;} table{width:100%; border-collapse:collapse;} th,td{border:1px solid #000; padding:8px; text-align:left;} th{background-color:#f2f2f2;}</style></head><body>');
+    printWindow.document.write(rekapContainer);
+    printWindow.document.write('</body></html>');
+    printWindow.document.close();
+    printWindow.print();
+}
+
+// --- INISIALISASI APLIKASI ---
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Logic Halaman Login & Logout ---
+    const loginPage = document.getElementById('login-page');
+    const loginContainer = document.getElementById('login-container');
+    const studentLoginForm = document.getElementById('student-login-form-container');
+    const appContainer = document.getElementById('app-container');
+    const studentDashboard = document.getElementById('student-dashboard');
+
+    // Tombol-tombol
+    const guruLoginBtn = document.getElementById('guru-login-btn');
+    const siswaLoginBtn = document.getElementById('siswa-login-btn');
+    const backToMainBtn = document.getElementById('back-to-main-login');
+    const teacherLogoutBtn = document.getElementById('logout-btn');
+    const studentLogoutBtn = document.getElementById('student-logout-btn');
+    const checkInBtn = document.getElementById('check-in-btn');
+    const checkOutBtn = document.getElementById('check-out-btn');
+
+    // Event Listeners
+    guruLoginBtn.addEventListener('click', () => {
+        loginPage.style.display = 'none';
+        appContainer.style.display = 'block';
+        document.body.style.padding = '20px';
+        updateDailyStats(); // Panggil saat pertama kali masuk
+    });
+    
+    siswaLoginBtn.addEventListener('click', () => {
+        loginContainer.style.display = 'none';
+        studentLoginForm.style.display = 'block';
+    });
+
+    backToMainBtn.addEventListener('click', () => {
+        studentLoginForm.style.display = 'none';
+        loginContainer.style.display = 'block';
+    });
+
+    teacherLogoutBtn.addEventListener('click', () => {
+        appContainer.style.display = 'none';
+        loginPage.style.display = 'flex';
+        loginContainer.style.display = 'block';
+        studentLoginForm.style.display = 'none';
+        document.body.style.padding = '0';
+    });
+
+    studentLogoutBtn.addEventListener('click', () => {
+        currentStudent = null;
+        studentDashboard.style.display = 'none';
+        loginPage.style.display = 'flex';
+        loginContainer.style.display = 'block';
+        studentLoginForm.style.display = 'none';
+        document.body.style.padding = '0';
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+        document.getElementById('login-error').style.display = 'none';
+    });
+    
+    checkInBtn.addEventListener('click', studentCheckIn);
+    checkOutBtn.addEventListener('click', studentCheckOut);
+
+    // --- Muat data dan setup awal ---
+    const savedStudentData = localStorage.getItem('studentMasterData');
+    if (savedStudentData) {
+        studentData = JSON.parse(savedStudentData);
+    }
+
+    const today = new Date().toISOString().split('T')[0];
+    tanggalInput.value = today;
+    document.getElementById('rekap-tanggal').value = today;
+    document.getElementById('rekap-bulan').value = today.substring(0, 7);
+
+    renderStudents();
+    kelasSelect.addEventListener('change', renderStudents);
+    tanggalInput.addEventListener('change', renderStudents);
+    
+    // Tambahkan event listener untuk update chart saat status diubah
+    tableBody.addEventListener('change', (event) => {
+        if (event.target.type === 'radio') {
+            // Saat guru mengubah manual, kita update dan simpan
+            saveAttendance();
+        }
+    });
+});
+</script>
+
+</body>
+</html>
